@@ -1,0 +1,54 @@
+# Assignment1：开源项目调研
+
+- 个人标识：<342651>
+- 项目名称：Visual Studio Code（Code - OSS 仓库）
+- 仓库链接：https://github.com/microsoft/vscode
+- 调研日期：2026-11-29
+
+
+## 1. 项目用途与选择原因
+
+`microsoft/vscode` 是微软与社区共同开发 Visual Studio Code 的代码仓库，仓库本身被称为“Code - OSS”。它要解决的问题不是“提供一个完整的商业产品”，而是为开发者提供一个轻量但覆盖面足够广的编辑、构建、调试入口：项目自述为“将代码编辑器的简洁性与开发者核心编辑—构建—调试循环所需的能力结合起来”，提供代码编辑、导航、理解支持，轻量调试，可扩展模型，以及与既有工具的集成。
+
+目标用户首先是日常写代码的开发者，尤其是需要跨平台、快速启动、通过扩展适配不同语言和工具链的个人开发者与团队。同时，因为核心代码以开源形式维护，它也对想研究编辑器实现、想基于开源核心做定制、或想观察大型开源项目如何运作的人有意义。
+
+选择该项目的原因有三点。第一，我自己在日常学习和作业中经常使用 VS Code，对它的编辑、终端、调试和扩展体系有直接体验，调研时不需要凭空想象使用场景。第二，它的仓库规模足够大，维护数据公开且容易核查，许可证、Release、Commit、Issue、PR 都有清晰入口，适合作为“第一次认真阅读开源仓库”的对象。第三，作业不要求安装或修改项目，而 VS Code 的仓库结构和文档（README、How to Contribute、Roadmap、Iteration Plans）本身就足以完成一次有依据的调研。
+
+
+## 2. 开源许可证
+
+`microsoft/vscode` 仓库中的源码采用 MIT 许可证，许可证文件位于：
+
+https://github.com/microsoft/vscode/blob/main/LICENSE.txt
+
+MIT 许可证文本的开头为“MIT License, Copyright (c) 2015 - present Microsoft Corporation”，授予使用、复制、修改、合并、发布、分发、再许可和/或销售软件副本的权利，条件是在软件的所有副本或实质部分中保留上述版权声明和许可声明。
+
+使用、修改或再分发时需要注意的一项义务是：保留版权声明和许可声明。这看起来是一项很轻的义务，但实际含义是，如果把 Code - OSS 的代码复制、修改后放进自己的项目，不能把原有的版权和许可文本删掉。MIT 还明确软件“按原样”提供，不附带担保。
+
+需要区分的是，`microsoft/vscode` 仓库（Code - OSS）与微软分发的 Visual Studio Code 产品并不是同一层许可证。README 写明，Visual Studio Code 是 Code - OSS 仓库的一个“发行版”，带有微软特定的定制内容，并按传统的微软产品许可证发布。仓库 wiki 进一步说明，品牌资源、依赖专有代码的部分、与 Marketplace 服务相关的代码等，会被干净地隔离在 Code - OSS 仓库之外，以保证仓库本身可以被自由克隆和构建。因此，本报告讨论的许可证范围限于 `microsoft/vscode` 仓库中的源码，不覆盖微软官方安装包或产品中闭源的那一小部分。
+
+
+## 3. 维护与活跃情况
+
+从公开仓库的近期活动来看，`microsoft/vscode` 的维护强度很高，且不是停留在“有人回 Issue”的层面，而是持续有代码合并和版本发布。
+
+第一个方面是代码提交与 PR 合并的频率。 GitHub Pulse 页面显示，在 2026 年 11 月 14 日至 21 日这一周内，排除合并提交后，有 62 位作者向 `main` 分支推送了 491 个 commit，所有分支合计 1241 个 commit；同一周有 513 个 PR 被合并，184 个 PR 被打开，483 个 Issue 被关闭。这些数字说明维护不是零星修补，而是每周都有较大规模的并行开发。另一个第三方仓库观察页面也记录了类似量级：截至 2026 年 10 月的统计中，过去 90 天有 7,272 个 commit、8,256 个新 Issue、5,835 个 PR 被合并。
+
+第二个方面是版本发布的规律性与近期性。 VS Code 官方更新源显示，2026 年 10 月 28 日发布 1.144，11 月 4 日发布 1.145，11 月 11 日发布 1.146，11 月 18 日发布 1.147，11 月 25 日 Insiders 渠道已出现 1.148。GitHub Release 页面也能看到 1.145.2 等补丁版本在 2026 年 11 月持续发布。README 本身也写明 Visual Studio Code“每月更新”，并提供每日 Insiders 构建。调研日期为 2026 年 11 月 29 日，距最近一次稳定版发布不到两周，距离最近一周的大规模合并不到十天。
+
+Issue 方面同样有持续互动。Pulse 页面显示，2026 年 11 月 7 日至 12 日期间，大量 Issue 持续有新评论，涉及 Copilot Agent、终端、远程开发、编辑器 UI 等方向。这说明社区反馈仍在被追踪，而不是仓库进入只发版、不讨论的“维护模式”。
+
+综合来看，从代码提交、PR 合并、版本发布和 Issue 互动四个角度，都有近期、可核查的证据表明该项目处于高强度、有规律的维护中。需要说明的局限是：以上观察都来自仓库公开元数据和 Pulse 摘要，没有深入到具体 PR 的审查质量、Issue 的响应时效分布，也没有评估代码本身的工程质量；因此判断仅限于“活跃度与维护节奏”，不延伸到“维护质量是否优秀”。
+
+
+## 4. 参考资料与工具使用
+
+- 仓库主页：https://github.com/microsoft/vscode
+- README：https://github.com/microsoft/vscode/blob/main/README.md
+- 许可证文件：https://github.com/microsoft/vscode/blob/main/LICENSE.txt
+- 仓库 Pulse（2026-11-14—2026-11-21 活动摘要）：https://github.com/microsoft/vscode/pulse
+- Code - OSS 与 Visual Studio Code 的差异说明：https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code
+- VS Code 更新记录（1.144—1.148 发布时间）：https://code.visualstudio.com/updates
+- Release 页面：https://github.com/microsoft/vscode/releases
+
+**AI 工具使用说明**：使用 AI 工具辅助检索项目公开信息、初步整理 README 和 Pulse 页面的要点，以及帮助组织报告结构。报告中的许可证原文、版本日期、Pulse 统计数据、链接地址均通过人工打开对应页面核对；AI 没有替代对许可证义务和仓库活动的独立判断。
