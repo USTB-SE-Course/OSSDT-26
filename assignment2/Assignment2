@@ -1,0 +1,125 @@
+# Assignment2：Git分支、PR协作与合并冲突处理
+
+- **个人标识**：Jgo1020
+- **练习仓库URL**：`https://github.com/Jgo1020/Git_practice`
+- **默认分支**：`main`
+- **协作同学的GitHub用户名**：`ook`
+- **完成日期**：2026-12-02
+
+## 1. 分支与提交
+
+**功能分支用途**：
+本次练习从默认的 `main` 分支创建了 `feature/intro` 分支，主要用于完善仓库的说明文档（`README.md`）以及补充练习文本文件（`practice.md`）的初始内容，隔离开发过程以避免直接影响主分支。
+
+**有效Commit链接及修改内容**：
+1. **Commit 1 链接**：`https://github.com/Jgo1020/Git_practice/commit/dab57f3`
+   - **修改内容**：在 `README.md` 中追加了仓库的用途说明；同时初始化了 `practice.md` 文件。
+2. **Commit 2 链接**：`https://github.com/Jgo1020/Git_practice/commit/72ac91b`
+   - **修改内容**：在 `practice.md` 中补充了具体的练习文本内容（如 Git 常用命令记录）。
+
+**个人功能分支PR链接**：`https://github.com/Jgo1020/Git_practice/pull/1`
+**合并结果**：检查差异无冲突后，成功将该 PR 合并至 `main` 分支，并在本地执行了 `git pull` 同步了最新状态。
+
+## 2. 同学协作
+
+**双方分工**：
+- **同学（ook）**：在 GitHub 上 Fork 了我的练习仓库，克隆至本地后，在其 `main` 分支上修改了 `practice.md` 文件的第 1 行，并向我的仓库发起了 Pull Request。
+- **我（Jgo1020）**：在自己的本地仓库中修改了相同文件的同一行内容并推送。随后处理同学发起的 PR，在本地拉取同学代码并手动解决了合并冲突。
+
+**同学发起的PR链接**：`https://github.com/Jgo1020/Git_practice/pull/2`
+
+## 3. 冲突产生与解决
+
+- **共同基础版本及两侧修改的Commit链接**：
+  - 基础版本：`https://github.com/Jgo1020/Git_practice/commit/3e8264d`
+  - 我的修改：`https://github.com/Jgo1020/Git_practice/commit/15bf62c`
+  - 同学的修改：`https://github.com/ook/Git_practice/commit/47d209a`
+
+- **冲突发生的文件、位置及原因**：
+  - 文件：`practice.md`
+  - 位置：第 1 行
+  - 原因：我和同学在不同的仓库/分支上，对文件的**同一行**进行了不同内容的修改，Git 在尝试合并时无法自动判断应该保留哪一个版本，从而触发了合并冲突。
+
+- **Git冲突提示或冲突内容**：
+  ```text
+  <<<<<<< HEAD
+  这是我在主分支修改的练习内容。
+  =======
+  这是同学在他的分支修改的练习内容。
+  >>>>>>> ook/main
+- **解决步骤、最终内容及选择理由**：
+
+  在本地执行 git fetch ook main 拉取同学仓库的代码，随后执行 git merge ook/main 触发冲突。
+  使用编辑器打开 practice.md，手动删除了 <<<<<<<、=======、>>>>>>> 等冲突标记。
+  最终内容：将第一行保留为“这是双方经过协作整合后的练习内容。”
+  选择理由：为了保留双方的操作痕迹，采用了折中整合的方案，而非简单地丢弃任何一方的修改，这符合真实团队协作中的解决原则。
+  解决冲突的Commit链接：https://github.com/Jgo1020/Git_practice/commit/54ae819
+  最终合并的PR链接：https://github.com/Jgo1020/Git_practice/pull/2
+## 4.  Git命令记录
+按操作顺序记录实际执行的命令：
+
+阶段一：本地仓库初始化与分支提交
+
+git clone https://github.com/<你的GitHub用户名>/Git_practice.git
+
+用途：克隆远程仓库到本地。关键结果：本地生成 Git_practice 目录。
+
+git switch -c feature/intro
+
+用途：创建并切换到功能分支。关键结果：终端提示 Switched to a new branch。
+
+git status / git diff
+
+用途：查看工作区状态和具体修改差异。
+
+git add README.md practice.md
+
+用途：将修改放入暂存区。关键结果：文件从红色变为绿色。
+
+git commit -m "docs:完善README说明"
+
+用途：提交 README 的修改。关键结果：生成第一条 Commit 记录。
+
+git commit -m "feat: 在 practice.md 中添加练习内容"
+
+用途：提交 practice.md 的修改。关键结果：生成第二条 Commit 记录。
+
+git push -u origin feature/intro
+
+用途：将本地分支推送到远程仓库。
+
+网页操作：在 GitHub 页面发起 PR，检查差异后点击 Merge 合并。
+
+阶段二：冲突制造与解决
+
+git switch main / git pull origin main
+
+用途：切回主分支并同步远端最新代码。
+
+git remote add classmate https://github.com/<同学的GitHub用户名>/Git_practice.git
+
+用途：添加同学的仓库为本地的新远程源。
+
+git fetch classmate main
+
+用途：拉取同学仓库的更新，不自动合并。
+
+git merge classmate/main
+
+用途：尝试合并同学的代码。关键结果：终端提示 CONFLICT，文件出现冲突标记。
+
+git add practice.md / git commit -m "merge: 解决 practice.md 首行冲突"
+
+用途：手动解决冲突后，重新暂存并提交。
+
+git push origin main
+
+用途：将解决冲突后的代码推送到远程。（网页操作）：在 PR 页面确认无冲突后，点击 Confirm merge 完成最终合并。
+
+## 5. 工具使用
+使用了 AI 工具辅助完成作业。
+
+用途：在初期执行 git add 时遇到了 fatal: pathspec 'README.md' did not match any files 的报错，通过 AI 工具排查了路径问题，并学习了如何通过终端命令（echo >）直接创建文件。此外，参考了 AI 提供的冲突解决流程建议。
+
+核查方式：对于 AI 提供的 Git 命令，我均先在本地终端中执行，通过 git status 查看文件颜色状态，并利用 git log --oneline 核对提交历史是否按预期生成，确认没有破坏原有分支结构后才进行推送。
+
